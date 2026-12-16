@@ -75,7 +75,7 @@ export async function sendEmailMessage(
       fromAddress = alias;
       logger.info(`Using alias credentials for: ${alias}`);
     } else {
-      logger.warn(`Credentials not found for alias ${alias}, using default credentials`);
+      throw new Error(`Credentials not configured for alias ${alias}`);
     }
   }
 
